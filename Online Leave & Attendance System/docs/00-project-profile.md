@@ -7,7 +7,7 @@
 | ชื่อระบบภาษาไทย | ระบบยื่นใบลา แจ้งไม่เข้าเรียน และเช็คชื่อออนไลน์ พร้อมการตรวจสอบใบรับรองแพทย์ด้วยปัญญาประดิษฐ์ |
 | ชื่อระบบภาษาอังกฤษ | Online Leave Request and Attendance System with AI-Based Medical Certificate Verification |
 | ชื่อย่อ | OLAS |
-| Case Card | [C01-leave-attendance.md](../cases/C01-leave-attendance.md) |
+| Case Card | [C01-leave-attendance.md](../cases/C01-leave-attendance.md) (ข้อมูลจำลอง) |
 | ผู้จัดทำ | นายธีรนัย ไชยกันทะ (68543210066-5) / นายสันติ ปัญญาหน้อย (68543210077-2) |
 | ภาคการศึกษา/ปีการศึกษา | ภาคเรียนที่ 2 / ปีการศึกษา 2569 |
 | อาจารย์ที่ปรึกษา | อาจารย์ธนิต เกตุแก้ว |
@@ -55,21 +55,14 @@
 
 ---
 
-## 5. Success Criteria ระดับสูง
+## 5. เป้าหมายและตัววัด
 
-- **SC-01** นักศึกษายื่นใบลาหนึ่งครั้งแล้วถึงอาจารย์ทุกวิชาที่เกี่ยวข้อง โดยไม่ต้องแจ้งแยกทีละคน
-- **SC-02** อาจารย์ตรวจและอนุมัติใบลาพร้อมหลักฐานได้ในที่เดียว และเห็นผลตรวจวันที่จาก AI
-- **SC-03** อาจารย์เช็คชื่อหนึ่งคาบได้เร็วกว่าการขานชื่อหรือเวียนกระดาษ
-- **SC-04** นักศึกษาและอาจารย์ที่ปรึกษารู้ก่อนว่าใครใกล้หมดสิทธิ์สอบ
-- **SC-05** ประกาศยกคลาสหรือวันหยุดถึงนักศึกษาทุกคนในวิชา และไม่นับเป็นการขาด
+เป้าหมาย (G-01 เป็นต้นไป) ตัววัด และตัวเลขตอนนี้ อยู่ใน [SRS-01 ส่วนที่ 4](../srs/SRS-01-problem.md#4-เป้าหมาย) ที่นี่ไม่เขียนซ้ำ เพื่อไม่ให้สองที่ขัดกัน
 
 ---
 
 ## 6. Links
 
-- Case Card: [C01-leave-attendance.md](../cases/C01-leave-attendance.md)
-- Problem Brief: [01-problem-brief-v0.1.md](01-problem-brief-v0.1.md)
-- Stakeholder, Context and Scope: [02-stakeholder-context-scope.md](02-stakeholder-context-scope.md)
-- Elicitation Plan: [03-elicitation-plan.md](03-elicitation-plan.md)
-- Interview Guide: [03-interview-guide.md](03-interview-guide.md)
+- Problem Brief (SRS-01): [srs/SRS-01-problem.md](../srs/SRS-01-problem.md)
+- Case Card: [cases/C01-leave-attendance.md](../cases/C01-leave-attendance.md)
 - UI Prototype (Figma): https://www.figma.com/design/2ol8KzDGw69UWSaRnJUVAr
