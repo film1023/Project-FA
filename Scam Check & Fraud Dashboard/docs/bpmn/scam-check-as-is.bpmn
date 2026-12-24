@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_1" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:collaboration id="Collab_1">
+<bpmn:participant id="Pool_1" name="ตรวจกลโกงก่อนโอน · As-Is (ตอนนี้)" processRef="Process_1"/>
+</bpmn:collaboration>
+<bpmn:process id="Process_1" isExecutable="false">
+<bpmn:laneSet id="LaneSet_1">
+<bpmn:lane id="Lane_0" name="ผู้ใช้">
+<bpmn:flowNodeRef>U0</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>E2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U5</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U6</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="Lane_1" name="ลูกหลาน / คนรอบตัว">
+<bpmn:flowNodeRef>K1</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="U0" name="ได้รับข้อความ ลิงก์ หรือสาย น่าสงสัย">
+<bpmn:outgoing>Flow_1</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:exclusiveGateway id="G1" name="รู้วิธีตรวจ?">
+<bpmn:incoming>Flow_1</bpmn:incoming>
+<bpmn:outgoing>Flow_2</bpmn:outgoing>
+<bpmn:outgoing>Flow_3</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="U1" name="ค้นหาเอง ในอินเทอร์เน็ต">
+<bpmn:incoming>Flow_2</bpmn:incoming>
+<bpmn:outgoing>Flow_4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="K1" name="ดูให้ และ ตอบตาม ความรู้สึก">
+<bpmn:incoming>Flow_3</bpmn:incoming>
+<bpmn:outgoing>Flow_5</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U2" name="ตัดสินใจเอง ภายใต้ แรงกดดัน">
+<bpmn:incoming>Flow_4</bpmn:incoming>
+<bpmn:incoming>Flow_5</bpmn:incoming>
+<bpmn:outgoing>Flow_6</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="G2" name="เชื่อ?">
+<bpmn:incoming>Flow_6</bpmn:incoming>
+<bpmn:outgoing>Flow_7</bpmn:outgoing>
+<bpmn:outgoing>Flow_8</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:endEvent id="E2" name="ไม่โอน">
+<bpmn:incoming>Flow_8</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:task id="U3" name="โอนเงิน หรือ กรอกข้อมูล">
+<bpmn:incoming>Flow_7</bpmn:incoming>
+<bpmn:outgoing>Flow_9</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U4" name="รู้ตัวว่า ถูกหลอก">
+<bpmn:incoming>Flow_9</bpmn:incoming>
+<bpmn:outgoing>Flow_10</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U5" name="แจ้งความ 1441 หรือ Thaipoliceonline">
+<bpmn:incoming>Flow_10</bpmn:incoming>
+<bpmn:outgoing>Flow_11</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="U6" name="เสียเงิน ได้คืนยาก">
+<bpmn:incoming>Flow_11</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_1" name="" sourceRef="U0" targetRef="G1"/>
+<bpmn:sequenceFlow id="Flow_2" name="รู้" sourceRef="G1" targetRef="U1"/>
+<bpmn:sequenceFlow id="Flow_3" name="ไม่รู้" sourceRef="G1" targetRef="K1"/>
+<bpmn:sequenceFlow id="Flow_4" name="" sourceRef="U1" targetRef="U2"/>
+<bpmn:sequenceFlow id="Flow_5" name="" sourceRef="K1" targetRef="U2"/>
+<bpmn:sequenceFlow id="Flow_6" name="" sourceRef="U2" targetRef="G2"/>
+<bpmn:sequenceFlow id="Flow_7" name="เชื่อ" sourceRef="G2" targetRef="U3"/>
+<bpmn:sequenceFlow id="Flow_8" name="ไม่เชื่อ" sourceRef="G2" targetRef="E2"/>
+<bpmn:sequenceFlow id="Flow_9" name="" sourceRef="U3" targetRef="U4"/>
+<bpmn:sequenceFlow id="Flow_10" name="" sourceRef="U4" targetRef="U5"/>
+<bpmn:sequenceFlow id="Flow_11" name="" sourceRef="U5" targetRef="U6"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_1">
+<bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_1">
+<bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1705" height="400"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1675" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="200" width="1675" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U0_di" bpmnElement="U0"><dc:Bounds x="179.5" y="82.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="142.5" y="122.0" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="347.5" y="75.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="260.5" y="49.0" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U1_di" bpmnElement="U1"><dc:Bounds x="480.0" y="64.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="K1_di" bpmnElement="K1"><dc:Bounds x="480.0" y="264.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U2_di" bpmnElement="U2"><dc:Bounds x="655.0" y="64.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="872.5" y="75.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="785.5" y="49.0" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E2_di" bpmnElement="E2"><dc:Bounds x="879.5" y="142.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="923.5" y="146.0" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U3_di" bpmnElement="U3"><dc:Bounds x="1005.0" y="64.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U4_di" bpmnElement="U4"><dc:Bounds x="1180.0" y="64.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U5_di" bpmnElement="U5"><dc:Bounds x="1355.0" y="64.0" width="135" height="72"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U6_di" bpmnElement="U6"><dc:Bounds x="1579.5" y="82.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1542.5" y="122.0" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="215.5" y="100.0"/><di:waypoint x="347.5" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="397.5" y="100.0"/><di:waypoint x="480.0" y="100.0"/><bpmndi:BPMNLabel><dc:Bounds x="408.75" y="80.0" width="60" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="372.5" y="125.0"/><di:waypoint x="372.5" y="300.0"/><di:waypoint x="480.0" y="300.0"/><bpmndi:BPMNLabel><dc:Bounds x="378.5" y="204.5" width="60" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="615.0" y="100.0"/><di:waypoint x="655.0" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="615.0" y="300.0"/><di:waypoint x="722.5" y="300.0"/><di:waypoint x="722.5" y="136.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="790.0" y="100.0"/><di:waypoint x="872.5" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="922.5" y="100.0"/><di:waypoint x="1005.0" y="100.0"/><bpmndi:BPMNLabel><dc:Bounds x="933.75" y="80.0" width="60" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="897.5" y="125.0"/><di:waypoint x="897.5" y="142.0"/><bpmndi:BPMNLabel><dc:Bounds x="903.5" y="125.5" width="60" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1140.0" y="100.0"/><di:waypoint x="1180.0" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1315.0" y="100.0"/><di:waypoint x="1355.0" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1490.0" y="100.0"/><di:waypoint x="1579.5" y="100.0"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane>
+</bpmndi:BPMNDiagram>
+</bpmn:definitions>
