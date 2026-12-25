@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_1" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:collaboration id="Collab_1">
+<bpmn:participant id="Pool_1" name="แพลตฟอร์มร้านตัดผม · To-Be (เมื่อมีแพลตฟอร์ม)" processRef="Process_1"/>
+</bpmn:collaboration>
+<bpmn:process id="Process_1" isExecutable="false">
+<bpmn:laneSet id="LaneSet_1">
+<bpmn:lane id="Lane_0" name="ลูกค้า">
+<bpmn:flowNodeRef>S0</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>U4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>E1</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="Lane_1" name="แพลตฟอร์ม">
+<bpmn:flowNodeRef>Y1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>Y2</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="Lane_2" name="ร้าน / ช่าง">
+<bpmn:flowNodeRef>R1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>R2</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S0" name="ถึงรอบ ตัดผม">
+<bpmn:outgoing>Flow_1</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:task id="U1" name="ค้นร้าน หรือ อัปโหลด รูป ทรงผม">
+<bpmn:incoming>Flow_1</bpmn:incoming>
+<bpmn:outgoing>Flow_2</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="Y1" name="AI แนะนำ ช่าง ที่ถนัด และว่าง">
+<bpmn:incoming>Flow_2</bpmn:incoming>
+<bpmn:outgoing>Flow_3</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U2" name="ดู ผลงานช่าง เลือกเวลา จอง">
+<bpmn:incoming>Flow_3</bpmn:incoming>
+<bpmn:outgoing>Flow_4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="R1" name="ยืนยันคิว">
+<bpmn:incoming>Flow_4</bpmn:incoming>
+<bpmn:outgoing>Flow_5</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="Y2" name="แจ้งเตือน ใกล้ ถึงคิว">
+<bpmn:incoming>Flow_5</bpmn:incoming>
+<bpmn:outgoing>Flow_6</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U3" name="ไป ตามเวลา">
+<bpmn:incoming>Flow_6</bpmn:incoming>
+<bpmn:outgoing>Flow_7</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="R2" name="ตัดผม กดเสร็จ อัปเดต คิว">
+<bpmn:incoming>Flow_7</bpmn:incoming>
+<bpmn:outgoing>Flow_8</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="U4" name="รีวิว">
+<bpmn:incoming>Flow_8</bpmn:incoming>
+<bpmn:outgoing>Flow_9</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="E1" name="จบ">
+<bpmn:incoming>Flow_9</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_1" name="" sourceRef="S0" targetRef="U1"/>
+<bpmn:sequenceFlow id="Flow_2" name="" sourceRef="U1" targetRef="Y1"/>
+<bpmn:sequenceFlow id="Flow_3" name="" sourceRef="Y1" targetRef="U2"/>
+<bpmn:sequenceFlow id="Flow_4" name="" sourceRef="U2" targetRef="R1"/>
+<bpmn:sequenceFlow id="Flow_5" name="" sourceRef="R1" targetRef="Y2"/>
+<bpmn:sequenceFlow id="Flow_6" name="" sourceRef="Y2" targetRef="U3"/>
+<bpmn:sequenceFlow id="Flow_7" name="" sourceRef="U3" targetRef="R2"/>
+<bpmn:sequenceFlow id="Flow_8" name="" sourceRef="R2" targetRef="U4"/>
+<bpmn:sequenceFlow id="Flow_9" name="" sourceRef="U4" targetRef="E1"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_1">
+<bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_1">
+<bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1970" height="600"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1940" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="200" width="1940" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="400" width="1940" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S0_di" bpmnElement="S0"><dc:Bounds x="179.5" y="82.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="142.5" y="122.0" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U1_di" bpmnElement="U1"><dc:Bounds x="297.5" y="62.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Y1_di" bpmnElement="Y1"><dc:Bounds x="472.5" y="262.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U2_di" bpmnElement="U2"><dc:Bounds x="647.5" y="62.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="R1_di" bpmnElement="R1"><dc:Bounds x="822.5" y="462.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Y2_di" bpmnElement="Y2"><dc:Bounds x="997.5" y="262.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U3_di" bpmnElement="U3"><dc:Bounds x="1172.5" y="62.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="R2_di" bpmnElement="R2"><dc:Bounds x="1347.5" y="462.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="U4_di" bpmnElement="U4"><dc:Bounds x="1522.5" y="62.0" width="150" height="76"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E1_di" bpmnElement="E1"><dc:Bounds x="1754.5" y="82.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1717.5" y="122.0" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="215.5" y="100.0"/><di:waypoint x="297.5" y="100.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="447.5" y="100.0"/><di:waypoint x="547.5" y="100.0"/><di:waypoint x="547.5" y="262.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="622.5" y="300.0"/><di:waypoint x="722.5" y="300.0"/><di:waypoint x="722.5" y="138.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="797.5" y="100.0"/><di:waypoint x="897.5" y="100.0"/><di:waypoint x="897.5" y="462.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="972.5" y="500.0"/><di:waypoint x="1072.5" y="500.0"/><di:waypoint x="1072.5" y="338.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1147.5" y="300.0"/><di:waypoint x="1247.5" y="300.0"/><di:waypoint x="1247.5" y="138.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1322.5" y="100.0"/><di:waypoint x="1422.5" y="100.0"/><di:waypoint x="1422.5" y="462.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1497.5" y="500.0"/><di:waypoint x="1597.5" y="500.0"/><di:waypoint x="1597.5" y="138.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1672.5" y="100.0"/><di:waypoint x="1754.5" y="100.0"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane>
+</bpmndi:BPMNDiagram>
+</bpmn:definitions>
