@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_1" targetNamespace="http://bpmn.io/schema/bpmn">
-<bpmn:collaboration id="Collab_1"><bpmn:participant id="Pool_1" name="แพลตฟอร์มจัดตารางยา · To-Be (เมื่อมีแพลตฟอร์ม)" processRef="Process_1"/></bpmn:collaboration>
+<bpmn:collaboration id="Collab_1"><bpmn:participant id="Pool_1" name="แพลตฟอร์มจัดตารางยา · To-Be (เมื่อมีแอป)" processRef="Process_1"/></bpmn:collaboration>
 <bpmn:process id="Process_1" isExecutable="false">
 <bpmn:laneSet id="LaneSet_1">
 <bpmn:lane id="Lane_0" name="ผู้ดูแล"><bpmn:flowNodeRef>F0</bpmn:flowNodeRef><bpmn:flowNodeRef>F1</bpmn:flowNodeRef><bpmn:flowNodeRef>F2</bpmn:flowNodeRef><bpmn:flowNodeRef>F3</bpmn:flowNodeRef></bpmn:lane>
-<bpmn:lane id="Lane_1" name="แพลตฟอร์ม"><bpmn:flowNodeRef>Y1</bpmn:flowNodeRef><bpmn:flowNodeRef>Y2</bpmn:flowNodeRef><bpmn:flowNodeRef>Y4</bpmn:flowNodeRef><bpmn:flowNodeRef>Y3</bpmn:flowNodeRef><bpmn:flowNodeRef>Y5</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_1" name="แอป MedSchedule"><bpmn:flowNodeRef>Y1</bpmn:flowNodeRef><bpmn:flowNodeRef>Y2</bpmn:flowNodeRef><bpmn:flowNodeRef>Y4</bpmn:flowNodeRef><bpmn:flowNodeRef>Y3</bpmn:flowNodeRef><bpmn:flowNodeRef>Y5</bpmn:flowNodeRef></bpmn:lane>
 <bpmn:lane id="Lane_2" name="ผู้ใช้ยา"><bpmn:flowNodeRef>P1</bpmn:flowNodeRef><bpmn:flowNodeRef>G</bpmn:flowNodeRef></bpmn:lane>
 <bpmn:lane id="Lane_3" name="เภสัชกร / รพ.สต."><bpmn:flowNodeRef>H1</bpmn:flowNodeRef><bpmn:flowNodeRef>E</bpmn:flowNodeRef></bpmn:lane>
 </bpmn:laneSet>
@@ -12,14 +12,14 @@
 <bpmn:task id="F1" name="ถ่ายฉลาก หรือกรอกยา"><bpmn:incoming>Flow_0</bpmn:incoming><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:task>
 <bpmn:task id="Y1" name="AI อ่านฉลาก เป็นร่าง"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:task>
 <bpmn:task id="F2" name="ตรวจ และยืนยัน ตารางยา"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:task>
-<bpmn:task id="Y2" name="เตือนตามเวลา ทาง LINE"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:task>
+<bpmn:task id="Y2" name="แอปเตือน ตามเวลา"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:task>
 <bpmn:task id="P1" name="ได้รับเตือน กินยา"><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G" name="บันทึก ในเวลา?"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing><bpmn:outgoing>Flow_7</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="Y4" name="แจ้งผู้ดูแล ตามลำดับ"><bpmn:incoming>Flow_6</bpmn:incoming><bpmn:outgoing>Flow_8</bpmn:outgoing></bpmn:task>
 <bpmn:task id="F3" name="ติดต่อ ผู้ใช้ยา และบันทึกผล"><bpmn:incoming>Flow_8</bpmn:incoming><bpmn:outgoing>Flow_9</bpmn:outgoing></bpmn:task>
 <bpmn:task id="Y3" name="เก็บประวัติ และยอดยา"><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:incoming>Flow_9</bpmn:incoming><bpmn:outgoing>Flow_10</bpmn:outgoing></bpmn:task>
 <bpmn:task id="Y5" name="สรุป ก่อนพบแพทย์"><bpmn:incoming>Flow_10</bpmn:incoming><bpmn:outgoing>Flow_11</bpmn:outgoing></bpmn:task>
-<bpmn:task id="H1" name="ดูสรุป เมื่อยินยอม"><bpmn:incoming>Flow_11</bpmn:incoming><bpmn:outgoing>Flow_12</bpmn:outgoing></bpmn:task>
+<bpmn:task id="H1" name="สแกน QR ดูสรุป"><bpmn:incoming>Flow_11</bpmn:incoming><bpmn:outgoing>Flow_12</bpmn:outgoing></bpmn:task>
 <bpmn:endEvent id="E" name="จบ"><bpmn:incoming>Flow_12</bpmn:incoming></bpmn:endEvent>
 <bpmn:sequenceFlow id="Flow_0" name="" sourceRef="F0" targetRef="F1"/>
 <bpmn:sequenceFlow id="Flow_1" name="" sourceRef="F1" targetRef="Y1"/>
