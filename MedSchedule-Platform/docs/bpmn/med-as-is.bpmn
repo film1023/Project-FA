@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_1" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:collaboration id="Collab_1"><bpmn:participant id="Pool_1" name="แพลตฟอร์มจัดตารางยา · As-Is (ตอนนี้)" processRef="Process_1"/></bpmn:collaboration>
+<bpmn:process id="Process_1" isExecutable="false">
+<bpmn:laneSet id="LaneSet_1">
+<bpmn:lane id="Lane_0" name="ผู้ใช้ยา"><bpmn:flowNodeRef>P1</bpmn:flowNodeRef><bpmn:flowNodeRef>P2</bpmn:flowNodeRef><bpmn:flowNodeRef>G</bpmn:flowNodeRef><bpmn:flowNodeRef>P3</bpmn:flowNodeRef><bpmn:flowNodeRef>P4</bpmn:flowNodeRef><bpmn:flowNodeRef>E</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_1" name="ลูกหลาน"><bpmn:flowNodeRef>F1</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_2" name="หน่วยบริการ"><bpmn:flowNodeRef>S</bpmn:flowNodeRef><bpmn:flowNodeRef>H1</bpmn:flowNodeRef><bpmn:flowNodeRef>H2</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S" name="แพทย์ สั่งยา"><bpmn:outgoing>Flow_0</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="H1" name="จ่ายยา พร้อมฉลาก"><bpmn:incoming>Flow_0</bpmn:incoming><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="P1" name="อ่านฉลาก จัดยาเอง"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:task>
+<bpmn:task id="P2" name="ใช้ความจำ หรือนาฬิกาปลุก"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="G" name="กินตามเวลา?"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="P3" name="กินยา ไม่ได้จดไว้"><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing></bpmn:task>
+<bpmn:task id="F1" name="ไม่รู้ว่าพลาด จนโทรถาม"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_7</bpmn:outgoing></bpmn:task>
+<bpmn:task id="H2" name="ถามย้อนหลัง ในวันนัด"><bpmn:incoming>Flow_6</bpmn:incoming><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:outgoing>Flow_8</bpmn:outgoing></bpmn:task>
+<bpmn:task id="P4" name="ตอบ จากความจำ"><bpmn:incoming>Flow_8</bpmn:incoming><bpmn:outgoing>Flow_9</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="E" name="จบ"><bpmn:incoming>Flow_9</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_0" name="" sourceRef="S" targetRef="H1"/>
+<bpmn:sequenceFlow id="Flow_1" name="" sourceRef="H1" targetRef="P1"/>
+<bpmn:sequenceFlow id="Flow_2" name="" sourceRef="P1" targetRef="P2"/>
+<bpmn:sequenceFlow id="Flow_3" name="" sourceRef="P2" targetRef="G"/>
+<bpmn:sequenceFlow id="Flow_4" name="ใช่" sourceRef="G" targetRef="P3"/>
+<bpmn:sequenceFlow id="Flow_5" name="ลืม" sourceRef="G" targetRef="F1"/>
+<bpmn:sequenceFlow id="Flow_6" name="" sourceRef="P3" targetRef="H2"/>
+<bpmn:sequenceFlow id="Flow_7" name="" sourceRef="F1" targetRef="H2"/>
+<bpmn:sequenceFlow id="Flow_8" name="" sourceRef="H2" targetRef="P4"/>
+<bpmn:sequenceFlow id="Flow_9" name="" sourceRef="P4" targetRef="E"/>
+</bpmn:process><bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_1">
+<bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1905" height="600"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1875" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="200" width="1875" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="400" width="1875" height="200"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="112" y="482" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="70" y="524" width="120" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H1_di" bpmnElement="H1"><dc:Bounds x="235.0" y="462.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P1_di" bpmnElement="P1"><dc:Bounds x="420.0" y="62.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P2_di" bpmnElement="P2"><dc:Bounds x="605.0" y="62.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_di" bpmnElement="G" isMarkerVisible="true"><dc:Bounds x="845" y="75" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="810" y="41" width="120" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P3_di" bpmnElement="P3"><dc:Bounds x="975.0" y="62.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="F1_di" bpmnElement="F1"><dc:Bounds x="975.0" y="262.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H2_di" bpmnElement="H2"><dc:Bounds x="1345.0" y="462.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P4_di" bpmnElement="P4"><dc:Bounds x="1530.0" y="62.0" width="160.0" height="76.0"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_di" bpmnElement="E"><dc:Bounds x="1777" y="82" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1735" y="124" width="120" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0"><di:waypoint x="148" y="500"/><di:waypoint x="235.0" y="500"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="395.0" y="500"/><di:waypoint x="500" y="500"/><di:waypoint x="500" y="138.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="580.0" y="100"/><di:waypoint x="605.0" y="100"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="765.0" y="100"/><di:waypoint x="845" y="100"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="895" y="100"/><di:waypoint x="975.0" y="100"/><bpmndi:BPMNLabel><dc:Bounds x="899" y="78" width="70" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="870" y="125"/><di:waypoint x="870" y="300"/><di:waypoint x="975.0" y="300"/><bpmndi:BPMNLabel><dc:Bounds x="878" y="278" width="70" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1135.0" y="100"/><di:waypoint x="1455" y="100"/><di:waypoint x="1455" y="462.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1135.0" y="300"/><di:waypoint x="1395" y="300"/><di:waypoint x="1395" y="462.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1505.0" y="500"/><di:waypoint x="1610" y="500"/><di:waypoint x="1610" y="138.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1690.0" y="100"/><di:waypoint x="1777" y="100"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
