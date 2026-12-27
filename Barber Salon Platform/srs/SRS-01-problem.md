@@ -28,7 +28,7 @@
 | รหัส | หลักฐาน | ที่มา | ป้าย |
 |---|---|---|---|
 | E-01 | ต่างประเทศมีแอปหาช่างที่ว่างตอนนี้ ดูผลงาน และจองทันที (Haircut Now) | App Store | จริง |
-| E-02 | ในไทยเจอแค่เครื่องมือจองของแต่ละร้าน (QueueDee) ไม่มีหน้ารวม | docs/01-existing-solutions.md | จริง |
+| E-02 | ในไทยมี HubSwitch รวมร้านเสริมสวย ให้เลือกช่างและดูผลงานรายช่างได้แล้ว แต่ไม่มีคิวสดและไม่มี AI แนะนำทรง/ช่าง ส่วน QueueDee เป็นเครื่องมือจองของแต่ละร้าน | docs/01-existing-solutions.md · docs/02-related-work-gap.md | จริง |
 | E-03 | เจ้าของซาลอนให้สัมภาษณ์ว่าช่วง 2–3 ปีที่ผ่านมาธุรกิจซาลอนปิดตัวเยอะ | Brand Inside | จริง (ความเห็น 1 คน) |
 | E-04 | ลูกค้าไปร้านวันเสาร์ รอ 1 ชั่วโมงเพราะช่างที่ชอบคิวเต็ม | ตัวอย่างเพื่อให้เห็นภาพ | จำลอง |
 
@@ -101,7 +101,7 @@
 
 ## แหล่งข้อมูลและการใช้ AI
 
-- Haircut Now https://apps.apple.com/us/app/id1599671425 · QueueDee https://apps.apple.com/app/id6776449070
+- Haircut Now https://apps.apple.com/us/app/id1599671425 · QueueDee https://apps.apple.com/app/id6776449070 · HubSwitch https://apps.apple.com/th/app/hubswitch/id1532590145
 - Brand Inside https://brandinside.asia/?p=240689
 - แอปคู่แข่งอื่น ดู docs/01-existing-solutions.md · เอกสารประกอบการเรียน ENGSE206 ของอาจารย์ธนิต เกตุแก้ว ใช้เป็นแนวทางรูปแบบเอกสาร
 - ใช้ AI (Claude) ค้นข้อมูลและร่างโครงเอกสารนี้ ทีมต้องตรวจและแก้ทุกส่วนเอง
