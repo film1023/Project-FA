@@ -7,7 +7,7 @@
 | ผู้จัดทำ | นายธีรนัย ไชยกันทะ (68543210066-5) · นายสันติ ปัญญาหน้อย (68543210077-2) |
 | อาจารย์ที่ปรึกษา | อาจารย์ธนิต เกตุแก้ว |
 | ภาคการศึกษา | ภาคเรียนที่ 2 ปีการศึกษา 2569 |
-| สถานะ | เสนอ 3 หัวข้อ เพื่อขอคำแนะนำจากอาจารย์ · ร่างแรกก่อนสัมภาษณ์ผู้เกี่ยวข้อง |
+| สถานะ | เสนอ 5 หัวข้อแนวแพลตฟอร์ม · ร่างแรกก่อนสัมภาษณ์ผู้เกี่ยวข้อง |
 
 ---
 
@@ -15,9 +15,13 @@
 
 | # | หัวข้อ | ปัญหาโดยย่อ | เอกสาร |
 |---|---|---|---|
-| 1 | **Online Leave Request and Attendance System with AI-Based Medical Certificate Verification**<br>ระบบยื่นใบลา แจ้งไม่เข้าเรียน และเช็คชื่อออนไลน์ พร้อมการตรวจสอบใบรับรองแพทย์ด้วย AI | นักศึกษาต้องแจ้งลาทีละวิชาหลายช่องทาง ใบลาและใบรับรองแพทย์กระจายหาย และไม่รู้ว่าใกล้หมดสิทธิ์สอบ | [Profile](Online%20Leave%20%26%20Attendance%20System/docs/00-project-profile.md) · [SRS-01](Online%20Leave%20%26%20Attendance%20System/srs/SRS-01-problem.md) · [Case Card](Online%20Leave%20%26%20Attendance%20System/cases/C01-leave-attendance.md) |
-| 2 | **Pre-Transfer Scam Detection System for Messages, Links, and Phone Numbers with a Fraud Analytics Dashboard**<br>ระบบตรวจข้อความ ลิงก์ และเบอร์ก่อนโอนเงิน พร้อมแดชบอร์ดกลโกง | ปี 2568 มีคดีออนไลน์กว่า 380,000 เรื่อง เสียหายกว่า 25,000 ล้านบาท ผู้รับข้อความน่าสงสัยต้องตัดสินใจเองก่อนโอน | [Profile](Scam%20Check%20%26%20Fraud%20Dashboard/docs/00-project-profile.md) · [SRS-01](Scam%20Check%20%26%20Fraud%20Dashboard/srs/SRS-01-problem.md) |
-| 3 | **Interactive Scam Simulation Web Application for Fraud Awareness Training**<br>เว็บจำลองสถานการณ์โดนหลอก ให้ฝึกรับมือ | สื่อเตือนภัยส่วนใหญ่เป็นแบบอ่านหรือดูทางเดียว ผู้คนไม่เคยฝึกตัดสินใจภายใต้แรงกดดันแบบที่เจอจริง | [Profile](Scam%20Simulation%20Training%20Web/docs/00-project-profile.md) · [SRS-01](Scam%20Simulation%20Training%20Web/srs/SRS-01-problem.md) |
+| 1 | **Pet Care Platform**<br>แพลตฟอร์มดูแลสัตว์เลี้ยงครบวงจร (คลินิกสัตว์ + อาบน้ำตัดขน + โรงแรมสัตว์เลี้ยง) พร้อมผู้ช่วย AI | เจ้าของสัตว์ไม่รู้ว่าร้านไหนเปิดหรือว่าง ต้องทักถามทีละร้าน · ตลาดสัตว์เลี้ยงไทยปี 2569 คาดแตะ 1 แสนล้านบาท | [SRS-01](Pet%20Care%20Platform/srs/SRS-01-problem.md) · [สำรวจแอป](Pet%20Care%20Platform/docs/01-existing-solutions.md) · [BPMN](Pet%20Care%20Platform/docs/bpmn/README.md) |
+| 2 | **Elderly Care Platform**<br>แพลตฟอร์มหาผู้ดูแลผู้สูงอายุที่ตรวจสอบได้ พร้อม AI จับคู่ผู้ดูแล | ครอบครัวหาผู้ดูแลจากการบอกต่อ ไม่รู้ประวัติ ราคาไม่มีมาตรฐาน · เชียงใหม่มีผู้สูงอายุมากเป็นอันดับ 3 ของประเทศ | [SRS-01](Elderly%20Care%20Platform/srs/SRS-01-problem.md) · [สำรวจแอป](Elderly%20Care%20Platform/docs/01-existing-solutions.md) · [BPMN](Elderly%20Care%20Platform/docs/bpmn/README.md) |
+| 3 | **Car Care Platform**<br>แพลตฟอร์มดูแลรถครบวงจร (ล้างรถ + อู่ซ่อม + รถเสียระหว่างทาง) พร้อมผู้ช่วย AI | ไม่รู้คิวร้านล้างรถ ต้องทัก LINE หลายร้าน ไม่รู้ราคาซ่อม และรถเสียกลางทางไม่รู้จะเรียกใคร · ขยายจากโจทย์ของอาจารย์ที่ปรึกษา | [SRS-01](Car%20Care%20Platform/srs/SRS-01-problem.md) · [สำรวจแอป](Car%20Care%20Platform/docs/01-existing-solutions.md) · [BPMN](Car%20Care%20Platform/docs/bpmn/README.md) |
+| 4 | **Scam Defense Platform**<br>แพลตฟอร์มรับมือมิจฉาชีพออนไลน์ (ตรวจก่อนโอน + แดชบอร์ดกลโกง + สถานการณ์จำลองให้ฝึก) | ปี 2568 มีคดีออนไลน์ 380,378 เรื่อง เสียหายกว่า 25,000 ล้านบาท · คนไม่มีที่ตรวจก่อนโอน และไม่เคยฝึกรับมือ | [SRS-01](Scam%20Defense%20Platform/srs/SRS-01-problem.md) · [สำรวจเครื่องมือ](Scam%20Defense%20Platform/docs/01-existing-solutions.md) · [BPMN](Scam%20Defense%20Platform/docs/bpmn/README.md) |
+| 5 | **Barber Salon Platform**<br>แพลตฟอร์มร้านตัดผม/ร้านทำผม ดูคิวสดรายช่าง และ AI แนะนำช่าง | ไม่รู้ว่าร้านหรือช่างที่ต้องการว่างไหม ต้องทักถามทีละร้าน · หลักฐานยังอ่อน ต้องหาเพิ่ม | [SRS-01](Barber%20Salon%20Platform/srs/SRS-01-problem.md) · [สำรวจแอป](Barber%20Salon%20Platform/docs/01-existing-solutions.md) · [BPMN](Barber%20Salon%20Platform/docs/bpmn/README.md) |
+
+สรุปรวมทุกหัวข้อพร้อมเหตุผลและแหล่งข้อมูล: [platform-topic-ideas.md](platform-topic-ideas.md)
 
 ---
 
@@ -26,16 +30,13 @@
 ```
 Project-FA/
 ├── README.md
-├── Online Leave & Attendance System/
-│   ├── docs/00-project-profile.md    สรุปโปรเจค ขอบเขต ผู้ใช้
-│   ├── srs/SRS-01-problem.md         Problem Brief 8 ส่วน
-│   └── cases/C01-leave-attendance.md การ์ดเคส (ข้อมูลจำลอง)
-├── Scam Check & Fraud Dashboard/
-│   ├── docs/00-project-profile.md
-│   └── srs/SRS-01-problem.md
-└── Scam Simulation Training Web/
-    ├── docs/00-project-profile.md
-    └── srs/SRS-01-problem.md
+├── platform-topic-ideas.md            สรุปและเปรียบเทียบทุกหัวข้อ
+├── <ชื่อหัวข้อ> Platform/              (5 โฟลเดอร์ โครงสร้างเหมือนกัน)
+│   ├── srs/SRS-01-problem.md           Problem Brief 8 ส่วน
+│   └── docs/
+│       ├── 01-existing-solutions.md    วิธีที่ใช้อยู่ตอนนี้ แอปที่มีอยู่ ช่องว่าง ผู้มีส่วนได้ส่วนเสีย
+│       └── bpmn/                       BPMN As-Is และ To-Be (.bpmn + .png)
+└── ใบรับรอง/                           แบบฟอร์มและเอกสารประกอบ
 ```
 
 เอกสาร SRS-01 เขียนตามแม่แบบ Problem Brief ของรายวิชา ENGSE206 (อาจารย์ธนิต เกตุแก้ว) ได้แก่ ปัญหา ผลกระทบและหลักฐาน ผู้เกี่ยวข้อง เป้าหมาย วิธีทำงานตอนนี้ ขอบเขต ข้อจำกัดและข้อสมมติ และเรื่องที่ต้องยืนยัน
@@ -44,13 +45,13 @@ Project-FA/
 
 | ป้าย | ความหมาย |
 |---|---|
-| **จริง** | มาจากประสบการณ์ตรงของผู้จัดทำ หรือสถิติจากหน่วยงานรัฐ |
-| **จำลอง** | มาจากการ์ดเคสที่ทีมเขียนขึ้น ยังไม่ใช่ข้อมูลจริง ต้องยืนยันก่อนใช้ |
-| **ASM** | ข้อสมมติที่ทีมตั้งเอง ระบุว่าจะตรวจกับใคร |
+| **จริง** | มีแหล่งอ้างอิง เช่น สถิติจากหน่วยงานรัฐ งานวิจัย หรือคำบอกเล่าโดยตรง |
+| **จำลอง** | ตัวอย่างที่ทีมเขียนขึ้นเพื่อให้เห็นภาพ ยังไม่ใช่ข้อมูลจริง |
+| **ข้อสมมติ (ASM)** | ทีมตั้งเอง ระบุว่าจะตรวจกับใคร |
 
 ## ขั้นต่อไป
 
-- [ ] นำเสนอ 3 หัวข้อ และเลือกหัวข้อตามคำแนะนำของอาจารย์ที่ปรึกษา
+- [ ] อาจารย์ที่ปรึกษาเลือกหัวข้อ และวางแผนกำหนดส่งงาน
 - [ ] สัมภาษณ์ผู้เกี่ยวข้องตามคำถาม Q-xx ใน SRS-01 ส่วนที่ 8
-- [ ] แทนตัวเลขจำลองด้วยหลักฐานจริง และแก้ SRS-01 หลังสัมภาษณ์
+- [ ] ทดลองใช้แอปคู่แข่งจริง และแทนข้อสมมติด้วยหลักฐานจริง
 - [ ] เขียน SRS-02 ความต้องการและหลักฐาน
